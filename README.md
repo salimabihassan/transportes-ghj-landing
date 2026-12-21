@@ -32,6 +32,7 @@ npx serve .
 - Incorporar teléfono, WhatsApp, correo y dirección comercial autorizados.
 - Conectar el formulario a un servicio real (endpoint propio, Formspree o CRM). Actualmente es demostrativo.
 - Confirmar autorización para publicar las fotografías.
+- Confirmar qué clases de etiquetas de carga peligrosa ofrece el cliente y sus medidas (la web muestra clases 3, 8 y 9, dibujadas como SVG propios).
 
 ---
 

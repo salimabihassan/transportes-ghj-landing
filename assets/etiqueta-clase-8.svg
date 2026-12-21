@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200" role="img" aria-label="Etiqueta clase 8, corrosivo">
+  <polygon points="100,2 198,100 100,198 2,100" fill="#fff" stroke="#111" stroke-width="1"/>
+  <polygon points="100,11 189,100 100,189 11,100" fill="none" stroke="#111" stroke-width="2.5"/>
+  <polygon points="11,100 189,100 100,189" fill="#111"/>
+  <g fill="none" stroke="#111" stroke-width="3" stroke-linecap="round">
+    <path d="M58 42 l26 10"/><path d="M60 37 l-5 12 27 10 4-11"/>
+    <path d="M116 52 l26-10"/><path d="M114 48 l4 11 27-10-5-12"/>
+  </g>
+  <g fill="#111">
+    <path d="M60 56c2 4 3 6 3 8a3 3 0 0 1-6 0c0-2 1-4 3-8z"/>
+    <path d="M60 70c2 4 3 6 3 8a3 3 0 0 1-6 0c0-2 1-4 3-8z"/>
+    <path d="M140 56c2 4 3 6 3 8a3 3 0 0 1-6 0c0-2 1-4 3-8z"/>
+    <path d="M140 70c2 4 3 6 3 8a3 3 0 0 1-6 0c0-2 1-4 3-8z"/>
+    <path d="M42 86h30v-4l4-3 4 3v4h-4l-2 6h-32z"/>
+    <rect x="120" y="87" width="34" height="6" rx="3"/><rect x="124" y="82" width="30" height="6" rx="3"/><rect x="146" y="80" width="22" height="14" rx="4"/><path d="M150 82l-7-7a3 3 0 0 1 4-4l9 9z"/>
+  </g>
+  <text x="100" y="132" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#fff">CORROSIVO</text>
+  <text x="100" y="178" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="34" fill="#fff">8</text>
+</svg>
