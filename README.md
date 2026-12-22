@@ -14,6 +14,7 @@ Propuesta de landing page para **Transportes G&HJ SpA**, empresa chilena de tran
 
 ```
 index.html   Página principal
+enviar.php   Envía el formulario al correo de la empresa (requiere PHP)
 assets/      Logotipo y fotografías
 ```
 
@@ -27,7 +28,7 @@ npx serve .
 
 ## Publicación en cPanel
 
-Subir `index.html` y la carpeta `assets/` a `public_html`. El formulario arma el mensaje y lo abre en WhatsApp o correo, por lo que no necesita servidor.
+Subir `index.html`, `enviar.php` y la carpeta `assets/` a `public_html`. `enviar.php` manda las solicitudes al correo de la empresa con la función `mail()` de PHP. Vercel no ejecuta PHP: ahí el formulario muestra un aviso y ofrece WhatsApp.
 
 ## Pendiente antes de la versión definitiva
 
