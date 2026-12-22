@@ -1,42 +1,70 @@
 # Transportes G&HJ SpA · Landing page
 
-Propuesta de landing page para **Transportes G&HJ SpA**, empresa chilena de transporte de carga, equipos industriales y apoyo logístico.
+**Sitio en producción: [transportesghj.cl](https://transportesghj.cl)**
 
-## Stack
+Landing page para una empresa chilena de transporte de carga que necesitaba presencia web propia y un canal directo para recibir solicitudes de cotización. Proyecto real, entregado y aprobado por el cliente en diciembre de 2026.
 
-- HTML5 y CSS3 (sin framework ni proceso de build)
-- Imágenes optimizadas en WebP
-- Tipografías propias, sin llamadas a Google (Barlow Condensed y DM Sans)
-- Diseño responsive (escritorio, tablet y móvil)
-- Despliegue continuo en [Vercel](https://vercel.com) desde la rama `main`
+![Portada del sitio en escritorio](docs/escritorio.jpg)
+
+## El encargo
+
+El cliente partía sin sitio web y quería llegar a más clientes. La página debía explicar sus servicios con claridad, transmitir confianza y llevar cada visita a una cotización, por formulario, WhatsApp, teléfono o correo.
+
+## Lo que se hizo
+
+- **Diseño y contenido:** página de una sola vista con servicios, experiencia en terreno y contacto, adaptada a celular, tablet y escritorio.
+- **Etiquetas para carga peligrosa:** sección propia para otra línea del negocio, con las etiquetas de clase 3, 8 y 9 dibujadas en SVG.
+- **Formulario de cotización:** llega directo al correo de la empresa. Si el envío falla, conserva lo escrito y ofrece WhatsApp.
+- **Publicación:** puesta en marcha en el dominio y el hosting cPanel del cliente, con conexión segura (HTTPS).
+- **Pruebas:** revisión de seguridad, funcionamiento, velocidad, accesibilidad y SEO antes del cierre.
+
+![Sección de etiquetas para carga peligrosa](docs/etiquetas.jpg)
+
+![Portada, servicios y formulario en celular](docs/celular.jpg)
+
+## Resultados
+
+Puntajes de Lighthouse, medidos en una copia local de la versión final:
+
+| | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
+| :-- | :--: | :--: | :--: | :--: |
+| Celular | 99 | 97 | 100 | 100 |
+| Escritorio | 100 | 97 | 100 | 100 |
+
+En celular, la optimización de imágenes y tipografías bajó la carga inicial de 981 KB a 306 KB, y el rendimiento subió de 89 a 99.
+
+## Seguridad del formulario
+
+- Validación en el servidor y protección contra la inyección de encabezados de correo.
+- Campo trampa para robots y rechazo de envíos hechos desde otros sitios.
+- Límite de 5 solicitudes cada 10 minutos por visitante y 60 por hora en total.
+
+## Tecnología
+
+- HTML5, CSS3 y JavaScript, sin framework ni proceso de build.
+- PHP para el envío del formulario.
+- Imágenes WebP con carga diferida y tipografías alojadas en el mismo sitio.
+- Vista previa para redes, `sitemap.xml` y `robots.txt`.
 
 ## Estructura
 
 ```
-index.html   Página principal
-enviar.php   Envía el formulario al correo de la empresa (requiere PHP)
-assets/      Logotipo y fotografías
+index.html    Página principal
+enviar.php    Envía el formulario al correo de la empresa (requiere PHP)
+assets/       Logotipo, fotografías, etiquetas y tipografías
+docs/         Imágenes de esta presentación
+robots.txt    Indicaciones para buscadores
+sitemap.xml   Mapa del sitio
 ```
 
-## Desarrollo local
+## Uso local y publicación
 
-Basta con abrir `index.html` en el navegador, o servir la carpeta con cualquier servidor estático:
+Para verla con el formulario activo: `php -S localhost:8000`. El envío real necesita un servidor de correo.
 
-```bash
-npx serve .
-```
-
-## Publicación en cPanel
-
-Subir `index.html`, `enviar.php`, `robots.txt`, `sitemap.xml` y la carpeta `assets/` a `public_html`. `enviar.php` manda las solicitudes al correo de la empresa con la función `mail()` de PHP. Acepta como máximo 5 solicitudes cada 10 minutos por visitante y 60 por hora en total. Vercel no ejecuta PHP: ahí el formulario muestra un aviso y ofrece WhatsApp.
-
-## Pendiente antes de la versión definitiva
-
-- Confirmar el logotipo aprobado por el cliente.
-- Confirmar textos de servicios, cobertura y presentación institucional.
-- Confirmar autorización para publicar las fotografías.
-- Confirmar qué clases de etiquetas de carga peligrosa ofrece el cliente y sus medidas (la web muestra clases 3, 8 y 9, dibujadas como SVG propios).
+Para publicarla, subir a `public_html` todo menos `docs/` y `README.md`. La [copia en Vercel](https://transportes-ghj-landing.vercel.app) se actualiza sola desde `main` y sirve como vista previa: no ejecuta PHP, así que ahí el formulario no envía y ofrece WhatsApp.
 
 ---
 
-Desarrollado por Salim Abi Hassan.
+Desarrollado por **Salim Abi Hassan** · [YURUANÍ](https://yuruani.cl/)
+
+El logotipo y las fotografías pertenecen a Transportes G&HJ SpA y se muestran solo como parte de este proyecto.
