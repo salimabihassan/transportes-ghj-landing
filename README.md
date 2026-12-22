@@ -6,7 +6,7 @@ Propuesta de landing page para **Transportes G&HJ SpA**, empresa chilena de tran
 
 - HTML5 y CSS3 (sin framework ni proceso de build)
 - Imágenes optimizadas en WebP
-- Tipografías de Google Fonts (Barlow Condensed y DM Sans)
+- Tipografías propias, sin llamadas a Google (Barlow Condensed y DM Sans)
 - Diseño responsive (escritorio, tablet y móvil)
 - Despliegue continuo en [Vercel](https://vercel.com) desde la rama `main`
 
@@ -28,7 +28,7 @@ npx serve .
 
 ## Publicación en cPanel
 
-Subir `index.html`, `enviar.php` y la carpeta `assets/` a `public_html`. `enviar.php` manda las solicitudes al correo de la empresa con la función `mail()` de PHP. Vercel no ejecuta PHP: ahí el formulario muestra un aviso y ofrece WhatsApp.
+Subir `index.html`, `enviar.php`, `robots.txt`, `sitemap.xml` y la carpeta `assets/` a `public_html`. `enviar.php` manda las solicitudes al correo de la empresa con la función `mail()` de PHP. Acepta como máximo 5 solicitudes cada 10 minutos por visitante y 60 por hora en total. Vercel no ejecuta PHP: ahí el formulario muestra un aviso y ofrece WhatsApp.
 
 ## Pendiente antes de la versión definitiva
 
