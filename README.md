@@ -13,6 +13,7 @@ El cliente partía sin sitio web y quería llegar a más clientes. La página de
 ## Lo que se hizo
 
 - **Diseño y contenido:** página de una sola vista con servicios, experiencia en terreno y contacto, adaptada a celular, tablet y escritorio.
+- **Páginas por servicio:** contenedores y carga suelta, embalaje y etiquetas, cada una con su título, descripción y datos estructurados para buscadores.
 - **Etiquetas para carga peligrosa:** sección propia para otra línea del negocio, con las etiquetas de clase 3, 8 y 9 dibujadas en SVG.
 - **Formulario de cotización:** llega directo al correo de la empresa. Si el envío falla, conserva lo escrito y ofrece WhatsApp.
 - **Publicación:** puesta en marcha en el dominio y el hosting cPanel del cliente, con conexión segura (HTTPS).
@@ -50,8 +51,11 @@ En celular, la optimización de imágenes y tipografías bajó la carga inicial 
 
 ```
 index.html    Página principal
+transporte-de-contenedores/   Página de servicio
+embalaje-de-carga/            Página de servicio
+etiquetas-carga-peligrosa/    Página de servicio
 enviar.php    Envía el formulario al correo de la empresa (requiere PHP)
-assets/       Logotipo, fotografías, etiquetas y tipografías
+assets/       Estilos, logotipo, fotografías, etiquetas y tipografías
 docs/         Imágenes de esta presentación
 robots.txt    Indicaciones para buscadores
 sitemap.xml   Mapa del sitio
