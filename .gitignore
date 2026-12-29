@@ -1,2 +1,10 @@
 .vercel
 .DS_Store
+*.zip
+*.bak
+*.log
+.env*
+php.ini
+.user.ini
+PUBLICACION_SEGURA/
+PRUEBAS_SEGURIDAD/

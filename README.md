@@ -25,7 +25,7 @@ El cliente partía sin sitio web y quería llegar a más clientes. La página de
 
 ## Resultados
 
-Puntajes de Lighthouse, medidos en una copia local de la versión final:
+Puntajes históricos de Lighthouse, medidos en la versión anterior a la revisión de seguridad del 29/12/2026:
 
 | | Rendimiento | Accesibilidad | Buenas prácticas | SEO |
 | :-- | :--: | :--: | :--: | :--: |
@@ -38,7 +38,11 @@ En celular, la optimización de imágenes y tipografías bajó la carga inicial 
 
 - Validación en el servidor y protección contra la inyección de encabezados de correo.
 - Campo trampa para robots y rechazo de envíos hechos desde otros sitios.
-- Límite de 5 solicitudes cada 10 minutos por visitante y 60 por hora en total.
+- Límite de 5 solicitudes cada 10 minutos por IP y 60 por hora en total, con bloqueo exclusivo, almacenamiento fuera del sitio y rechazo si el control no puede verificarse.
+- Validación de longitud UTF-8, valores permitidos, tamaño del cuerpo, método y origen del navegador. Los clientes sin origen no están autenticados: es un formulario público.
+- HTTPS obligatorio, directorios sin listado, archivos internos bloqueados y cabeceras CSP, HSTS, X-Frame-Options, X-Content-Type-Options, Referrer-Policy y Permissions-Policy.
+- JavaScript y CSS externos versionados para evitar caché obsoleta, sin scripts ni estilos en línea; aviso de uso de datos en el formulario.
+- Auditoría local del 29/12/2026: 103 comprobaciones aprobadas y 25 pruebas detalladas en Chrome (320, 360, 768 y 1440 px). El transporte de correo se simuló; se requiere comprobar la entrega real en producción.
 
 ## Tecnología
 
@@ -63,9 +67,9 @@ sitemap.xml   Mapa del sitio
 
 ## Uso local y publicación
 
-Para verla con el formulario activo: `php -S localhost:8000`. El envío real necesita un servidor de correo.
+Para una vista local sin envío real: servir los archivos estáticos. El endpoint exige HTTPS y el dominio de producción; las pruebas aisladas de servidor deben simular el correo. El envío real necesita PHP 8.2+ y un servidor de correo configurado.
 
-Para publicarla, subir a `public_html` todo menos `docs/` y `README.md`. La [copia en Vercel](https://transportes-ghj-landing.vercel.app) se actualiza sola desde `main` y sirve como vista previa: no ejecuta PHP, así que ahí el formulario no envía y ofrece WhatsApp.
+Para publicarla en Apache 2.4, subir únicamente `index.html`, las tres páginas de servicio, `assets/`, `enviar.php`, `robots.txt`, `sitemap.xml` y `.htaccess` a `public_html`; conservar la verificación de Google y las directivas propias de cPanel. Archivos 0644, carpetas 0755; respaldos y configuraciones privadas fuera del acceso público. La [copia en Vercel](https://transportes-ghj-landing.vercel.app) se actualiza sola desde `main` y sirve como vista previa: no ejecuta PHP, así que ahí el formulario no envía y ofrece WhatsApp.
 
 ---
 

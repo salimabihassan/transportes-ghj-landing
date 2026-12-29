@@ -1,0 +1,35 @@
+# Apache 2.4 | Transportes G&HJ
+Options -Indexes -MultiViews
+DirectoryIndex index.html
+RewriteEngine On
+
+# Los retos HTTP de AutoSSL deben seguir accesibles.
+RewriteRule ^\.well-known/acme-challenge/[A-Za-z0-9_-]+$ - [L]
+RewriteRule (^|/)\.(?!well-known/acme-challenge/) - [F,L]
+RewriteRule ^(?:index-(?:github|hosting)\.html|cgi-bin(?:/|$)|PUBLICACION_SEGURA(?:/|$)|PRUEBAS_SEGURIDAD(?:/|$)) - [F,L,NC]
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} !^transportesghj\.cl$ [NC]
+RewriteRule ^ https://transportesghj.cl%{REQUEST_URI} [R=308,L,NE]
+
+<FilesMatch "(?i)^(?:\..+|.*\.(?:ini|log|bak|old|sql|zip|tar|gz|7z|rar|phps|phtml|phar|env|conf|swp|pem|key|yml|yaml))$">
+    Require all denied
+</FilesMatch>
+<Files "enviar.php">
+    LimitRequestBody 65536
+</Files>
+
+Header unset X-Powered-By
+Header always unset X-Powered-By
+Header always set X-Content-Type-Options "nosniff"
+Header always set X-Frame-Options "DENY"
+Header always set Referrer-Policy "no-referrer"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=(), payment=()"
+Header always set Content-Security-Policy "default-src 'none'; script-src 'self' 'sha256-F1IWVD33qDuyXqQQyrdI0jKQRHcIJliOr5Q/n921GyU=' 'sha256-N5uXsJmqyIqb3ayn3SF8XuuAVu2/9OSb2j3g8vozJ54=' 'sha256-V9dDPh9qywSL5b881O3bEEno1B8dLffU0rmAsohzWYg=' 'sha256-9MPruefEZVHox/lTT+xMTidk/5zN8lAHveM+zBioMPY='; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'"
+Header always set Strict-Transport-Security "max-age=86400" "expr=%{HTTPS} == 'on'"
+
+
+# El HTML debe revalidarse; CSS y JS tienen identificador de contenido.
+<FilesMatch "\.html$">
+    Header unset Cache-Control
+    Header always set Cache-Control "no-cache, must-revalidate"
+</FilesMatch>
